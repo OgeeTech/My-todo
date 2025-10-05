@@ -1,0 +1,15 @@
+<h2>Login</h2>
+
+<% if (error) { %>
+    <p style="color:red">
+        <%= error %>
+    </p>
+    <% } %>
+
+        <form method="post" action="/login">
+            <div><input name="username" placeholder="username" required /></div>
+            <div><input name="password" type="password" placeholder="password" required /></div>
+            <button type="submit">Login</button>
+        </form>
+
+        <a href="/register">Create account</a>

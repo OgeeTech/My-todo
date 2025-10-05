@@ -1,0 +1,74 @@
+<h2>My Tasks</h2>
+
+<form method="get" action="/tasks" id="filterSortForm">
+    <select name="status">
+        <option value="all" <%=filterStatus==='all' ? 'selected' : '' %>>All</option>
+        <option value="pending" <%=filterStatus==='pending' ? 'selected' : '' %>>Pending</option>
+        <option value="completed" <%=filterStatus==='completed' ? 'selected' : '' %>>Completed</option>
+    </select>
+
+  
+
+    <button type="submit">Apply</button>
+</form>
+
+
+<!-- CREATE NEW TASK (ensure this is a separate form, not nested in the above) -->
+<h3>Create Task</h3>
+<form method="post" action="/tasks">
+    <div>
+        <input name="title" placeholder="Task title" required />
+    </div>
+    <div>
+        <input name="description" placeholder="Description (optional)" />
+    </div>
+    <button type="submit">Create</button>
+</form>
+
+<!-- TASK LIST -->
+<h3>Task List</h3>
+<% if (tasks.length===0) { %>
+    <p>No tasks found for this filter.</p>
+    <% } else { %>
+        <% tasks.forEach(t=> { %>
+            <div class="task <%= t.status === 'completed' ? 'completed' : '' %>">
+                <strong>
+                    <%= t.title %>
+                </strong>
+                <p>
+                    <%= t.description %>
+                </p>
+                <small>
+                    <%= new Date(t.createdAt).toLocaleString() %>
+                </small>
+
+                <div>
+                    <% if (t.status !=='completed' ) { %>
+                        <form method="post" action="/tasks/<%= t._id %>/complete" class="inline">
+                            <button type="submit">Complete</button>
+                        </form>
+                        <% } %>
+
+                            <form method="post" action="/tasks/<%= t._id %>/delete" class="inline">
+                                <button type="submit">Delete</button>
+                            </form>
+
+                            <% if (t.status==='deleted' ) { %>
+                                <form method="post" action="/tasks/<%= t._id %>/restore" class="inline">
+                                    <button type="submit">Restore</button>
+                                </form>
+                                <% } %>
+                </div>
+            </div>
+            <% }) %>
+                <% } %>
+
+                    <!-- Debug helper: log the query-string we'll send when the form submits -->
+                    <script>
+                        const form = document.getElementById('filterSortForm');
+                        if (form) {
+                            form.addEventListener('submit', function () {
+                                console.log('Submitting filter/sort form →', new URLSearchParams(new FormData(form)).toString());
+                            });
+                        }
+                    </script>

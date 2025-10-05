@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Todo App</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f5f6fa;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    header form button {
+      background: white;
+      color: #007bff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    header form button:hover {
+      background: #e6e6e6;
+    }
+
+    main {
+      max-width: 600px;
+      background: white;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h2,
+    h3 {
+      color: #007bff;
+    }
+
+    form {
+      margin-bottom: 1rem;
+    }
+
+    input,
+    select,
+    button {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 0.3rem;
+    }
+
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .task {
+      border: 1px solid #ddd;
+      padding: 0.8rem;
+      margin-bottom: 0.8rem;
+      border-radius: 6px;
+      background: #f9f9f9;
+    }
+
+    .task strong {
+      font-size: 1.1rem;
+    }
+
+    .completed {
+      background: #d4edda;
+      text-decoration: line-through;
+      color: #555;
+    }
+
+    form.inline {
+      display: inline;
+    }
+
+    a {
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Todo App</h1>
+    <% if (typeof user !== 'undefined' && user) { %>
+      <form method="post" action="/logout">
+        <button>Logout</button>
+      </form>
+    <% } %>
+  </header>
+
+  <main>
+    <%- body %>
+  </main>
+</body>
+</html>
